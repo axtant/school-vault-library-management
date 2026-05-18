@@ -1,0 +1,22 @@
+body {
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.card {
+  border: 0;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.status-badge {
+  min-width: 90px;
+}

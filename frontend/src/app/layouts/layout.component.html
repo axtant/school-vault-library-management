@@ -1,0 +1,17 @@
+<div class="page-shell">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" routerLink="/">Library App</a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        <a class="nav-link" routerLink="/books" routerLinkActive="active">Books</a>
+        <a class="nav-link" routerLink="/members" routerLinkActive="active">Members</a>
+        <a class="nav-link" routerLink="/transactions" routerLinkActive="active">Transactions</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <router-outlet></router-outlet>
+  </main>
+</div>

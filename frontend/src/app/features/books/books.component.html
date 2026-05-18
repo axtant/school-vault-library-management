@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-1">Books</h2>
+    <p class="text-muted mb-0">Add, update, search, and manage books.</p>
+  </div>
+  <button class="btn btn-outline-secondary" (click)="resetForm()">New Book</button>
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+<div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <div class="section-title mb-3">{{ editingBookId ? 'Edit Book' : 'Create Book' }}</div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input class="form-control" formControlName="title">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Author</label>
+          <input class="form-control" formControlName="author">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">ISBN</label>
+          <input class="form-control" formControlName="isbn">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <input class="form-control" formControlName="category">
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Total Copies</label>
+            <input type="number" class="form-control" formControlName="totalCopies">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Available Copies</label>
+            <input type="number" class="form-control" formControlName="availableCopies">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Shelf Location</label>
+          <input class="form-control" formControlName="shelfLocation">
+        </div>
+        <button class="btn btn-dark" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Saving...' : (editingBookId ? 'Update Book' : 'Create Book') }}
+        </button>
+      </form>
+    </div>
+
+    <div class="card p-4 mt-4" *ngIf="selectedBook">
+      <div class="section-title mb-3">Book Details</div>
+      <p class="mb-1"><strong>Title:</strong> {{ selectedBook.title }}</p>
+      <p class="mb-1"><strong>Author:</strong> {{ selectedBook.author }}</p>
+      <p class="mb-1"><strong>ISBN:</strong> {{ selectedBook.isbn }}</p>
+      <p class="mb-1"><strong>Category:</strong> {{ selectedBook.category || '-' }}</p>
+      <p class="mb-1"><strong>Available:</strong> {{ selectedBook.availableCopies }}</p>
+      <p class="mb-0"><strong>Shelf:</strong> {{ selectedBook.shelfLocation || '-' }}</p>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <div class="d-flex gap-2 mb-3">
+        <input
+          class="form-control"
+          [value]="searchTerm"
+          (input)="searchTerm = $any($event.target).value"
+          placeholder="Search by title, author, ISBN, or category">
+        <button class="btn btn-outline-dark" (click)="loadBooks()">Search</button>
+      </div>
+
+      <div *ngIf="loading" class="alert alert-info">Loading books...</div>
+
+      <div class="table-responsive" *ngIf="!loading">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Copies</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let book of books">
+              <td>{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td>{{ book.availableCopies }}/{{ book.totalCopies }}</td>
+              <td class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary" (click)="view(book)">View</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="edit(book)">Edit</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="remove(book)">Delete</button>
+              </td>
+            </tr>
+            <tr *ngIf="books.length === 0">
+              <td colspan="4" class="text-center text-muted">No books found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

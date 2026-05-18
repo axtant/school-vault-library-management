@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-1">Dashboard</h2>
+    <p class="text-muted mb-0">Simple overview of the library system.</p>
+  </div>
+  <button class="btn btn-outline-dark" (click)="loadDashboard()">Refresh</button>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+<div *ngIf="loading" class="alert alert-info">Loading dashboard...</div>
+
+<div class="row g-3 mb-4" *ngIf="!loading">
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="text-muted small">Total Books</div>
+      <div class="display-6 fw-bold">{{ totalBooks }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="text-muted small">Total Members</div>
+      <div class="display-6 fw-bold">{{ totalMembers }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="text-muted small">Active Issues</div>
+      <div class="display-6 fw-bold">{{ activeIssues }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="text-muted small">Overdue Books</div>
+      <div class="display-6 fw-bold">{{ overdueBooks }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card p-4">
+  <div class="section-title mb-3">Recent Transactions</div>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Member</th>
+          <th>Status</th>
+          <th>Due Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transaction of recentTransactions">
+          <td>{{ transaction.bookTitle }}</td>
+          <td>{{ transaction.memberName }}</td>
+          <td>{{ transaction.status }}</td>
+          <td>{{ transaction.dueDate | date:'medium' }}</td>
+        </tr>
+        <tr *ngIf="recentTransactions.length === 0">
+          <td colspan="4" class="text-center text-muted">No transactions yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
